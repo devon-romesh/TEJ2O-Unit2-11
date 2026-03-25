@@ -5,31 +5,45 @@
  * This program generates 2 random numbers, then chooses which one is bigger than the other.
 */
 
-// the variables
-let number1 = 0
-let number2 = 0
+// variables
+let number1: number = 0
+let number2: number = 0
 
-// random number generate
+// setup
+basic.clearScreen()
+basic.showIcon(IconNames.Happy)
+
+// set the variables 
 number1 = randint(0, 99)
 number2 = randint(0, 99)
 
-// show happy face at the start
-basic.showIcon(IconNames.Happy)
-
-// when A is pressed start the program
+// show number1
 input.onButtonPressed(Button.A, function () {
     basic.clearScreen()
-    basic.pause(500)
-    basic.showString("#1")
+    basic.showString("#1: ")
     basic.showNumber(number1)
     basic.showIcon(IconNames.Happy)
 })
 
-// when B is pressed do the same as A
+// show number2
 input.onButtonPressed(Button.B, function () {
     basic.clearScreen()
-    basic.pause(500)
-    basic.showString("#2")
+    basic.showString("#2: ")
     basic.showNumber(number2)
+    basic.showIcon(IconNames.Happy)
+})
+
+// check which number is higher then show 
+input.onGesture(Gesture.Shake, function () {
+    basic.clearScreen()
+    basic.showNumber(number1)
+    if (number1 > number2)
+        // if number1 is higher
+        basic.showString(" > ")
+    else
+        // if number2 is higher
+        basic.showString(" < ")
+    basic.showNumber(number2)
+    basic.clearScreen()
     basic.showIcon(IconNames.Happy)
 })
